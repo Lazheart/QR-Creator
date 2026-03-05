@@ -1,0 +1,230 @@
+/* CSS Variables for a clean, modern aesthetic */
+:root {
+    --primary: #4F46E5;
+    --primary-hover: #4338CA;
+    --bg: #F3F4F6;
+    --card-bg: #FFFFFF;
+    --text-main: #1F2937;
+    --text-muted: #6B7280;
+    --border: #E5E7EB;
+    --radius: 12px;
+}
+
+/* Reset and base styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Main Application Container */
+.container {
+    background-color: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 30px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+    color: var(--text-main);
+}
+
+/* Tabs Navigation Styling */
+.tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    background-color: var(--bg);
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    background-color: var(--card-bg);
+    color: var(--primary);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.section {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.section.active {
+    display: block;
+}
+
+/* Simple fade-in animation for section transitions */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Generate QR Section Elements */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.3s ease;
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary);
+}
+
+/* General Button Styling */
+button, .custom-file-upload {
+    padding: 12px 20px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    display: inline-block;
+    width: 100%;
+}
+
+button:hover, .custom-file-upload:hover {
+    background-color: var(--primary-hover);
+}
+
+/* QR Code Display Area */
+.qr-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+    min-height: 200px; /* reserve space preventing layout shift */
+    align-items: center;
+}
+
+#qrcode img, #qr-display canvas, #qr-display img {
+    border-radius: 8px;
+    margin: 0 auto;
+}
+
+/* Utility to hide elements */
+.hidden {
+    display: none !important;
+}
+
+/* Scanner Section Elements */
+.scan-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.scan-options span {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+/* Video streaming styling */
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #000;
+}
+
+#camera-stream {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.scan-overlay {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+#stop-camera-btn {
+    background-color: #EF4444; /* red tone for stop button */
+    border-radius: 0 0 8px 8px; /* attatched at bottom of stream */
+}
+
+#stop-camera-btn:hover {
+    background-color: #DC2626;
+}
+
+/* Scanner Results Component */
+#scan-result {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-radius: 8px;
+    word-break: break-all;
+}
+
+#scan-result h3 {
+    font-size: 1rem;
+    color: #065F46;
+    margin-bottom: 10px;
+}
+
+#decoded-link {
+    color: #059669;
+    font-weight: 600;
+    text-decoration: underline;
+    font-size: 1.1rem;
+}

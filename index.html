@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A client-side QR Code Converter to generate and scan QR codes.">
+    <title>QR Code Converter</title>
+    <!-- Link to the external CSS for styling -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- QR Code Generator Library Local -->
+    <script src="qrcode.min.js"></script>
+
+    <!-- QR Code Scanner/Decoder Library Local -->
+    <script src="jsQR.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>QR Code Converter</h1>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-target="generate-sec">Link to QR</button>
+            <button class="tab-btn" data-target="scan-sec">QR to Link</button>
+        </div>
+
+        <!-- Section 1: Link to QR (Generator) -->
+        <div id="generate-sec" class="section active">
+            <div class="input-group">
+                <input type="text" id="url-input" placeholder="Paste your URL here..."
+                    aria-label="URL to generate QR code">
+                <button id="generate-btn">Generate QR</button>
+            </div>
+
+            <!-- Where the generated QR code will map -->
+            <div id="qr-display" class="qr-container"></div>
+
+            <!-- Button to download generated QR -->
+            <button id="download-btn" class="hidden">Download QR</button>
+        </div>
+
+        <!-- Section 2: QR to Link (Scanner) -->
+        <div id="scan-sec" class="section">
+            <div class="scan-options">
+                <!-- Option A: Upload an image file -->
+                <label for="file-upload" class="custom-file-upload">
+                    Upload QR Image
+                </label>
+                <input id="file-upload" type="file" accept="image/*">
+
+                <span>OR</span>
+
+                <!-- Option B: Use device camera -->
+                <button id="camera-btn">Use Camera</button>
+            </div>
+
+            <!-- Camera stream container -->
+            <div class="video-container hidden" id="video-container">
+                <video id="camera-stream"></video>
+                <div class="scan-overlay">Scanning for QR code...</div>
+                <button id="stop-camera-btn">Stop Camera</button>
+            </div>
+
+            <!-- Hidden canvas to process camera stream or uploaded images -->
+            <canvas id="qr-canvas" class="hidden"></canvas>
+
+            <!-- Result block to display extracted link -->
+            <div id="scan-result" class="hidden">
+                <h3>Decoded Link:</h3>
+                <a id="decoded-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>
