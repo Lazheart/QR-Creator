@@ -175,8 +175,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function tickScan() {
         if (videoElement.readyState === videoElement.HAVE_ENOUGH_DATA) {
-            canvasElement.height = videoElement.videoHeight;
-            canvasElement.width = videoElement.videoWidth;
+            // Only resize the canvas if the video dimensions change to prevent memory leaks/spikes
+            if (canvasElement.width !== videoElement.videoWidth || canvasElement.height !== videoElement.videoHeight) {
+                canvasElement.width = videoElement.videoWidth;
+                canvasElement.height = videoElement.videoHeight;
+            }
 
             canvasContext.drawImage(videoElement, 0, 0, canvasElement.width, canvasElement.height);
 
