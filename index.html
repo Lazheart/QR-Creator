@@ -33,6 +33,13 @@
             <div class="input-group">
                 <input type="text" id="url-input" placeholder="Paste your URL here..."
                     aria-label="URL to generate QR code">
+                
+                <div class="logo-upload">
+                    <label for="logo-input" class="custom-file-upload" style="background-color: #6B7280; font-size: 0.9rem; padding: 10px;">Upload Logo (Optional)</label>
+                    <input id="logo-input" type="file" accept="image/*" style="display: none;">
+                    <span id="logo-name" style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;"></span>
+                </div>
+
                 <button id="generate-btn">Generate QR</button>
             </div>
 
